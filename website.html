@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPFL Concepts | Premium Kit Design</title>
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --main-charcoal: #0e1114;  
+            --panel-bg: #161a1f;       
+            --text-light: #ffffff;
+            --text-muted: #8a99ad;
+            --border-navy: #242b35;
+            --accent-blue: #1e3a8a;
+            --input-bg: #1f262e;
+            --modal-overlay: rgba(5, 7, 8, 0.95);
+        }
+
+        body {
+            background-color: var(--main-charcoal);
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: rgba(14, 17, 20, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-navy);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-light);
+        }
+
+        /* --- HERO BANNER --- */
+        #home {
+            position: relative;
+            background: linear-gradient(rgba(14, 17, 20, 0.85), rgba(14, 17, 20, 0.95)), 
+                        url('hero-bg.jfif') no-repeat center center;
+            background-size: cover;
+            padding: 8rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-navy);
+        }
+
+        .hero-logo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem auto;
+            border: 3px solid var(--border-navy);
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .hero-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #home h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        #home p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+            font-weight: 300;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--text-light);
+            color: var(--main-charcoal);
+            padding: 0.85rem 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- PORTFOLIO GALLERY --- */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2.5rem;
+            border-left: 4px solid var(--text-muted);
+            padding-left: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .kit-card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-navy);
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+        }
+
+        .kit-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--text-muted);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            background-color: #050708;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .kit-details {
+            padding: 1.25rem;
+            background-color: var(--panel-bg);
+            border-top: 1px solid var(--border-navy);
+        }
+
+        .club-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .kit-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* --- LIGHTBOX MODAL SYSTEM (PURE CSS) --- */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--modal-overlay);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 2rem;
+        }
+
+        .modal:target {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-navy);
+            max-width: 900px;
+            width: 100%;
+            max-height: 85vh;
+            border-radius: 8px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                grid-template-columns: 1fr;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            .modal-img-wrap {
+                height: 350px !important;
+            }
+        }
+
+        .modal-img-wrap {
+            width: 100%;
+            height: 100%;
+            background-color: #050708;
+        }
+
+        .modal-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-info {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-info h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+        }
+
+        .modal-subtitle {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-desc {
+            color: #b3c3d4;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.5rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 2rem;
+            font-weight: 300;
+            line-height: 1;
+            transition: color 0.2s ease;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            color: var(--text-light);
+        }
+
+        /* --- CONTACT & MEDIA LINKS --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-navy);
+            border-radius: 6px;
+            padding: 3rem;
+        }
+
+        @media (max-width: 900px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                padding: 1.75rem;
+                gap: 2.5rem;
+            }
+        }
+
+        .form-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-heading h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-heading p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-row {
+            margin-bottom: 1.25rem;
+        }
+
+        .input-row label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .input-row input, .input-row textarea {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-navy);
+            padding: 0.85rem;
+            color: var(--text-light);
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .input-row input:focus, .input-row textarea:focus {
+            outline: none;
+            border-color: var(--text-muted);
+        }
+
+        .btn-submit {
+            background-color: var(--text-light);
+            color: var(--main-charcoal);
+            border: none;
+            padding: 0.85rem 1.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #e2e8f0;
+        }
+
+        .media-column h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .platform-box {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            background-color: var(--main-charcoal);
+            border: 1px solid var(--border-navy);
+            padding: 1.25rem;
+            border-radius: 4px;
+            transition: border-color 0.2s ease;
+        }
+
+        .card-link:hover {
+            border-color: var(--text-muted);
+        }
+
+        .link-title {
+            font-weight: 700;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .link-handle {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.15rem;
+        }
+
+        .arrow-icon {
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border-navy);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.jfif" alt="SPFL Concepts Logo">
+                SPFL Concepts
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="hero-logo">
+            <img src="logo.jfif" alt="SPFL Concepts Brand Logo">
+        </div>
+        <h1>SPFL CONCEPTS</h1>
+        <p>Expertly crafted kit mockups and creative design concepts for clubs across the Scottish Professional Football League.</p>
+        <a href="#portfolio" class="btn-cta">Explore Gallery</a>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title">Concept Showcase</h2>
+        
+        <div class="portfolio-grid">
+            
+            <a href="#modal-da-home" class="kit-card">
+                <div class="image-container">
+                    <img src="da-home.png" alt="Dunfermline Athletic Home Shirt">
+                </div>
+                <div class="kit-details">
+                    <div class="club-name">Dunfermline Athletic</div>
+                    <div class="kit-tag">Home Shirt Concept</div>
+                </div>
+            </a>
+
+            <a href="#modal-da-away" class="kit-card">
+                <div class="image-container">
+                    <img src="da-away.png" alt="Dunfermline Athletic Away Kit">
+                </div>
+                <div class="kit-details">
+                    <div class="club-name">Dunfermline Athletic</div>
+                    <div class="kit-tag">Away Kit Concept</div>
+                </div>
+            </a>
+
+            <a href="#modal-da-third" class="kit-card">
+                <div class="image-container">
+                    <img src="da-third.png" alt="Dunfermline Athletic Third Shirt">
+                </div>
+                <div class="kit-details">
+                    <div class="club-name">Dunfermline Athletic</div>
+                    <div class="kit-tag">Third Shirt Concept</div>
+                </div>
+            </a>
+
+            <a href="#modal-dundee-home" class="kit-card">
+                <div class="image-container">
+                    <img src="dee-home.jfif" alt="Dundee FC Home Kit">
+                </div>
+                <div class="kit-details">
+                    <div class="club-name">Dundee FC</div>
+                    <div class="kit-tag">Home Kit Concept</div>
+                </div>
+            </a>
+
+            <a href="#modal-aberdeen-home" class="kit-card">
+                <div class="image-container">
+                    <img src="abd-home.png" alt="Aberdeen Home Kit">
+                </div>
+                <div class="kit-details">
+                    <div class="club-name">Aberdeen FC</div>
+                    <div class="kit-tag">Home Kit Concept</div>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <div id="modal-da-home" class="modal">
+        <div class="modal-content">
+            <a href="#portfolio" class="close-btn">&times;</a>
+            <div class="modal-img-wrap">
+                <img src="da-home.png" alt="Dunfermline Athletic Home Shirt">
+            </div>
+            <div class="modal-info">
+                <h3>Dunfermline Athletic</h3>
+                <div class="modal-subtitle">Home Shirt Concept</div>
+                <p class="modal-desc">A classic, commanding reimagining of East End Park's historic identity. This design delivers bold, traditional black-and-white vertical stripes accented by a premium structured collar, seamlessly balancing heritage with a modern, high-tier athletic silhouette.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-da-away" class="modal">
+        <div class="modal-content">
+            <a href="#portfolio" class="close-btn">&times;</a>
+            <div class="modal-img-wrap">
+                <img src="da-away.png" alt="Dunfermline Athletic Away Kit">
+            </div>
+            <div class="modal-info">
+                <h3>Dunfermline Athletic</h3>
+                <div class="modal-subtitle">Away Kit Concept</div>
+                <p class="modal-desc">Steeped in striking contrast, this deep red alternate kit utilizes an eye-catching geometric diamond pattern overlay across the front panel. Completed with a white retro-styled collar and matching sleeve piping for maximum presence on the pitch.</p>
+            </div>
+        </div>
+    </div>
+ 
+<div id="modal-da-third" class="modal">
+        <div class="modal-content">
+            <a href="#portfolio" class="close-btn">&times;</a>
+            <div class="modal-img-wrap">
+                <img src="da-third.png" alt="Dunfermline Athletic Third Shirt">
+            </div>
+            <div class="modal-info">
+                <h3>Dunfermline Athletic</h3>
+                <div class="modal-subtitle">Third Shirt Concept</div>
+                <p class="modal-desc">A refined alternative strip sporting a crisp base. This shirt features an intricate, underlying graphical crackle texture that breaks up the bright profile, framed elegantly with charcoal trim details on the sleeve cuffs and collar line.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-dundee-home" class="modal">
+        <div class="modal-content">
+            <a href="#portfolio" class="close-btn">&times;</a>
+            <div class="modal-img-wrap">
+                <img src="dee-home.jfif" alt="Dundee FC Home Kit">
+            </div>
+            <div class="modal-info">
+                <h3>Dundee FC</h3>
+                <div class="modal-subtitle">Home Kit Concept</div>
+                <p class="modal-desc">An elite, dark navy execution highlighting an ultra-detailed street map sublimated directly into the fabric matrix. The design is elevated by premium gold accents for the crown sponsor and kit maker, topped off with a classic white polo collar.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-aberdeen-home" class="modal">
+        <div class="modal-content">
+            <a href="#portfolio" class="close-btn">&times;</a>
+            <div class="modal-img-wrap">
+                <img src="abd-home.png" alt="Aberdeen Home Kit">
+            </div>
+            <div class="modal-info">
+                <h3>Aberdeen FC</h3>
+                <div class="modal-subtitle">Home Kit Concept</div>
+                <p class="modal-desc">A deep, majestic burgundy approach honoring Pittodrie culture. It features crisp, clean white pinstripes running vertically down the body with a matching V-neck line and sharp white cuffs for a smart, iconic aesthetic.</p>
+            </div>
+        </div>
+    </div>
+
+    <section id="contact">
+        <div class="contact-container">
+            <div class="form-column">
+                <div class="form-heading">
+                    <h3>Commission & Inquiries</h3>
+                    <p>Want a bespoke concept design or collaboration? Drop a message.</p>
+                </div>
+                <form action="https://formspree.io/f/mgojkllw" method="POST">
+                    <div class="input-row">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Your name">
+                    </div>
+                    <div class="input-row">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="_replyto" required placeholder="name@example.com">
+                    </div>
+                    <div class="input-row">
+                        <label for="msg">Project Details</label>
+                        <textarea id="msg" name="message" rows="4" required placeholder="Which club or design parameters are you thinking?"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+
+            <div class="media-column">
+                <h3>Design Platforms</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">Follow my active workspaces for the latest releases and vector assets.</p>
+                
+                <div class="platform-box">
+                    <a href="https://fifakitcreator.com" target="_blank" class="card-link">
+                        <div>
+                            <div class="link-title">FIFA Kit Creator</div>
+                            <div class="link-handle">@SPFL_Concepts</div>
+                        </div>
+                        <div class="arrow-icon">&rarr;</div>
+                    </a>
+
+                    <a href="https://twitter.com" target="_blank" class="card-link">
+                        <div>
+                            <div class="link-title">Twitter / X</div>
+                            <div class="link-handle">@SPFLCONCEPTS</div>
+                        </div>
+                        <div class="arrow-icon">&rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SPFL Concepts. All rights reserved. Built for showcase purposes.</p>
+    </footer>
+
+</body>
+</html>
